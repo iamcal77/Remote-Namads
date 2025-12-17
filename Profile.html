@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Profile | Remote Nomads</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Add Toastify CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<link rel="stylesheet" href="styles/profile-style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="login.html">Remote Nomads</a>
+</nav>
+
+<div class="container">
+  
+  <!-- Progress Indicator -->
+  <div class="progress-container">
+    <div class="progress-line">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="progress-step">
+      <div class="step-circle completed">1</div>
+      <div class="step-label">Sign Up</div>
+    </div>
+    <div class="progress-step">
+      <div class="step-circle active">2</div>
+      <div class="step-label active">Create Profile</div>
+    </div>
+    <div class="progress-step">
+      <div class="step-circle">3</div>
+      <div class="step-label">Find Jobs</div>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-icon">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <h1 class="profile-title">Create Your Profile</h1>
+      <p class="profile-subtitle">Complete your profile to unlock personalized job recommendations and apply for remote positions worldwide.</p>
+    </div>
+    
+    <form id="profileForm" class="profile-form">
+      <div class="row g-3">
+        
+        <!-- Personal Information -->
+        <div class="col-md-6">
+          <label class="form-label" for="fullName">
+            <i class="fas fa-user me-1"></i>Full Name
+          </label>
+          <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+          <div class="invalid-feedback">Please provide your full name.</div>
+        </div>
+        
+        <div class="col-md-6">
+          <label class="form-label" for="email">
+            <i class="fas fa-envelope me-1"></i>Email Address
+          </label>
+          <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+          <div class="invalid-feedback">Please provide a valid email address.</div>
+        </div>
+        
+        <!-- CV Upload -->
+        <div class="col-md-6">
+          <label class="form-label" for="cvUpload">
+            <i class="fas fa-file-upload me-1"></i>Upload CV/Resume
+          </label>
+          <div class="file-upload-container">
+            <label for="cvUpload" class="file-upload-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span class="file-upload-text">Click to upload your CV (PDF, DOC, DOCX)</span>
+            </label>
+            <input type="file" id="cvUpload" class="file-upload-input" accept=".pdf,.doc,.docx">
+            <div id="fileName" class="file-name"></div>
+          </div>
+          <div class="form-help">
+            <i class="fas fa-info-circle"></i> File size should not exceed 5MB
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <label class="form-label" for="industry">
+            <i class="fas fa-industry me-1"></i>Industry Niche
+          </label>
+          <input type="text" id="industry" class="form-control" placeholder="e.g., Software Development, Digital Marketing">
+          <div class="form-help">
+            <i class="fas fa-lightbulb"></i> This helps us match you with relevant jobs
+          </div>
+        </div>
+        
+        <!-- Skills -->
+        <div class="col-md-6">
+          <label class="form-label" for="skills">
+            <i class="fas fa-tools me-1"></i>Skills & Proficiencies
+          </label>
+          <input type="text" id="skills" class="form-control" placeholder="e.g., JavaScript, React, Project Management">
+          <div class="form-help">
+            <i class="fas fa-tag"></i> Separate skills with commas
+          </div>
+          <div class="skills-preview" id="skillsPreview"></div>
+        </div>
+        
+        <!-- Preferences -->
+        <div class="col-md-3">
+          <label class="form-label" for="timezone">
+            <i class="fas fa-clock me-1"></i>Time Zone
+          </label>
+          <select id="timezone" class="form-control">
+            <option value="">Select Time Zone</option>
+            <option value="est">EST (Eastern Time)</option>
+            <option value="pst">PST (Pacific Time)</option>
+            <option value="gmt">GMT (Greenwich Mean Time)</option>
+            <option value="cet">CET (Central European Time)</option>
+            <option value="aest">AEST (Australian Eastern Time)</option>
+          </select>
+        </div>
+        
+        <div class="col-md-3">
+          <label class="form-label" for="salary">
+            <i class="fas fa-money-bill-wave me-1"></i>Salary Expectations
+          </label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="text" id="salary" class="form-control" placeholder="e.g., 60,000">
+            <span class="input-group-text">USD/year</span>
+          </div>
+          <div class="form-help">
+            <i class="fas fa-chart-line"></i> Helps filter suitable opportunities
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <i class="fas fa-save me-2"></i>Save Profile & Continue to Jobs
+        </button>
+        <div class="mt-2">
+          <small class="text-muted">You can update your profile anytime from your dashboard.</small>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Toastify JS -->
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ==============================
+   CONFIG
+================================ */
+const BASE_URL = "http://206.189.26.129:8000";
+const token = localStorage.getItem("access_token");
+
+// Redirect if not logged in
+if (!token) {
+  showErrorToast("Please login first");
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1500);
+}
+
+/* ==============================
+   TOAST FUNCTIONS (Reusable)
+================================ */
+function showSuccessToast(message) {
+  Toastify({
+    text: message,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#28a745",
+    className: "toast-success"
+  }).showToast();
+}
+
+function showErrorToast(message) {
+  Toastify({
+    text: message,
+    duration: 4000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#dc3545",
+    className: "toast-error"
+  }).showToast();
+}
+
+function showWarningToast(message) {
+  Toastify({
+    text: message,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#ffc107",
+    className: "toast-warning",
+    style: {
+      color: "#000"
+    }
+  }).showToast();
+}
+
+function showLoadingToast(message) {
+  const toast = Toastify({
+    text: message,
+    duration: -1, // Persistent toast
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#007bff",
+    className: "toast-loading"
+  }).showToast();
+  return toast; // Return toast instance to hide it later
+}
+
+function showInfoToast(message) {
+  Toastify({
+    text: message,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#17a2b8",
+    className: "toast-info"
+  }).showToast();
+}
+
+/* ==============================
+   FILE UPLOAD DISPLAY
+================================ */
+document.getElementById('cvUpload').addEventListener('change', function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  const fileName = file.name;
+  const fileSize = (file.size / 1024 / 1024).toFixed(2); // MB
+  
+  // Validate file size (5MB limit)
+  if (fileSize > 5) {
+    showErrorToast(`File size (${fileSize}MB) exceeds 5MB limit`);
+    e.target.value = '';
+    document.getElementById('fileName').textContent = '';
+    return;
+  }
+  
+  // Validate file type
+  const validExtensions = ['.pdf', '.doc', '.docx'];
+  const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+  
+  if (!validExtensions.includes(fileExtension)) {
+    showErrorToast(`File type not allowed. Please upload PDF, DOC, or DOCX files.`);
+    e.target.value = '';
+    document.getElementById('fileName').textContent = '';
+    return;
+  }
+  
+  document.getElementById('fileName').textContent = `${fileName} (${fileSize}MB)`;
+  showSuccessToast("File selected successfully");
+});
+
+/* ==============================
+   SKILLS PREVIEW
+================================ */
+document.getElementById('skills').addEventListener('input', function (e) {
+  const skillsPreview = document.getElementById('skillsPreview');
+  const skills = e.target.value
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  skillsPreview.innerHTML = skills
+    .map(skill => `<span class="skill-tag">${skill}</span>`)
+    .join('');
+});
+
+/* ==============================
+   FORM SUBMIT (PROFILE + CV)
+================================ */
+document.getElementById('profileForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const submitBtn = document.getElementById('submitBtn');
+  const industry = document.getElementById('industry').value.trim();
+  const timezone = document.getElementById('timezone').value;
+  const skills = document.getElementById('skills').value.trim();
+  const salary = document.getElementById('salary').value.trim();
+  const cvFile = document.getElementById('cvUpload').files[0];
+
+  // Basic validation
+  if (!industry || !timezone || !skills || !salary) {
+    showWarningToast("Please fill in all required fields");
+    return;
+  }
+
+  // Validate salary format (basic number check)
+  if (isNaN(salary.replace(/,/g, ''))) {
+    showWarningToast("Please enter a valid salary amount");
+    return;
+  }
+
+  // Save original button content
+  const originalBtnHTML = submitBtn.innerHTML;
+  
+  // Show loading state
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving Profile...';
+  submitBtn.disabled = true;
+
+  // Show loading toast
+  const loadingToast = showLoadingToast("Saving your profile...");
+
+  try {
+    /* ---- CREATE / UPDATE PROFILE ---- */
+    const profileRes = await fetch(`${BASE_URL}/api/v1/candidates/profile`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        industry,
+        timezone,
+        skills,
+        salary_expectation: salary
+      })
+    });
+
+    if (!profileRes.ok) {
+      const err = await profileRes.json();
+      throw new Error(err.detail || "Profile creation failed");
+    }
+
+    /* ---- UPLOAD CV (OPTIONAL) ---- */
+    if (cvFile) {
+      // Update loading message
+      loadingToast.hideToast();
+      const cvLoadingToast = showLoadingToast("Uploading your CV...");
+      
+      const formData = new FormData();
+      formData.append("file", cvFile);
+
+      const cvRes = await fetch(
+        `${BASE_URL}/api/v1/candidates/profile/upload-cv`,
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${token}`
+          },
+          body: formData
+        }
+      );
+
+      cvLoadingToast.hideToast();
+
+      if (!cvRes.ok) {
+        const err = await cvRes.json();
+        throw new Error(err.detail || "CV upload failed");
+      }
+      
+      showSuccessToast("CV uploaded successfully!");
+    }
+
+    // Hide loading toast if still showing
+    loadingToast.hideToast();
+    
+    // Show success message
+    showSuccessToast("Profile saved successfully! Redirecting...");
+    
+    // Disable form to prevent duplicate submissions
+    document.getElementById('profileForm').classList.add('was-validated');
+
+    /* ---- SUCCESS REDIRECT ---- */
+    setTimeout(() => {
+      window.location.href = "Careers.html";
+    }, 1500);
+
+  } catch (error) {
+    // Hide loading toast
+    loadingToast.hideToast();
+    
+    // Show error toast
+    showErrorToast(error.message);
+    
+    // Log error for debugging
+    console.error("Profile creation error:", error);
+    
+  } finally {
+    // Restore button state
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHTML;
+  }
+});
+
+/* ==============================
+   FORM FIELD VALIDATION
+================================ */
+const formFields = ['industry', 'timezone', 'skills', 'salary'];
+formFields.forEach(fieldId => {
+  const field = document.getElementById(fieldId);
+  if (field) {
+    field.addEventListener('blur', function() {
+      if (!this.value.trim()) {
+        this.classList.add('is-invalid');
+      } else {
+        this.classList.remove('is-invalid');
+        this.classList.add('is-valid');
+      }
+    });
+    
+    field.addEventListener('input', function() {
+      if (this.value.trim()) {
+        this.classList.remove('is-invalid');
+        this.classList.add('is-valid');
+      }
+    });
+  }
+});
+
+/* ==============================
+   PAGE LOAD CHECK
+================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // Show welcome message
+  setTimeout(() => {
+    showInfoToast("Welcome! Please complete your profile to get started.");
+  }, 500);
+  
+  // Check if user already has a profile
+  const checkExistingProfile = async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/v1/candidates/profile`, {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      
+      if (res.ok) {
+        const data = await res.json();
+        if (data) {
+          showInfoToast("You already have a profile. You can update it below.");
+          // Optionally pre-fill form fields here
+        }
+      }
+    } catch (error) {
+      // Profile doesn't exist yet, that's fine
+    }
+  };
+  
+  if (token) {
+    checkExistingProfile();
+  }
+});
+
+/* ==============================
+   TOOLTIPS
+================================ */
+document.addEventListener('DOMContentLoaded', function () {
+  const tooltipTriggerList = [].slice.call(
+    document.querySelectorAll('[data-bs-toggle="tooltip"]')
+  );
+  tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+});
+</script>
+
+<style>
+/* Custom Toast Styles */
+.toast-success {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+  font-weight: 500;
+}
+
+.toast-error {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  font-weight: 500;
+}
+
+.toast-warning {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+  font-weight: 500;
+}
+
+.toast-loading {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  font-weight: 500;
+}
+
+.toast-info {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+  font-weight: 500;
+}
+
+/* Form validation styles */
+.is-valid {
+  border-color: #28a745 !important;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .toastify {
+    margin: 10px;
+    width: calc(100% - 20px);
+    max-width: none;
+  }
+}
+
+/* Skill tags styling */
+.skill-tag {
+  display: inline-block;
+  background: #e9ecef;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin: 2px;
+  font-size: 0.85rem;
+  color: #495057;
+}
+</style>
+
+</body>
+</html>

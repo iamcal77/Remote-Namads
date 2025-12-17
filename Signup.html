@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up | Remote Nomads</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles/signup-style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="#">
+    Remote Nomads
+  </a>
+</nav>
+
+<div class="container">
+  <div class="signup-card">
+    <div class="signup-header">
+      <div class="signup-icon">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <h1 class="signup-title">Join Remote Nomads</h1>
+      <p class="signup-subtitle">Create your free account and start your journey to finding the perfect remote position.</p>
+    </div>
+
+    <!-- Social Sign Up -->
+    <div class="social-signup-container">
+      <a href="profile.html" class="social-btn btn-linkedin">
+        <i class="fab fa-linkedin"></i>
+        <span>Sign up with LinkedIn</span>
+      </a>
+      
+      <a href="profile.html" class="social-btn btn-google">
+        <i class="fab fa-google"></i>
+        <span>Sign up with Google</span>
+      </a>
+    </div>
+    
+    <div class="divider">
+      <span class="divider-text">Or sign up with email</span>
+    </div>
+    
+    <!-- Email Sign Up Form -->
+    <form class="email-signup-form" id="signupForm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="form-label" for="firstName">
+              <i class="fas fa-user"></i>First Name
+            </label>
+            <input type="text" id="firstName" class="form-control" placeholder="John" required>
+            <div class="invalid-feedback">Please enter your first name.</div>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="form-label" for="lastName">
+              <i class="fas fa-user"></i>Last Name
+            </label>
+            <input type="text" id="lastName" class="form-control" placeholder="Doe" required>
+            <div class="invalid-feedback">Please enter your last name.</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="signupEmail">
+          <i class="fas fa-envelope"></i>Email Address
+        </label>
+        <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" required>
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="signupPassword">
+          <i class="fas fa-lock"></i>Create Password
+        </label>
+        <div class="password-container">
+          <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" required>
+          <button type="button" class="password-toggle" id="passwordToggle">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="password-strength">
+          <div class="strength-meter">
+            <div class="strength-fill" id="passwordStrengthFill"></div>
+          </div>
+          <div class="strength-text" id="passwordStrengthText">Password strength: None</div>
+        </div>
+        <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">
+          <i class="fas fa-lock"></i>Confirm Password
+        </label>
+        <div class="password-container">
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+          <button type="button" class="password-toggle" id="confirmPasswordToggle">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="invalid-feedback">Passwords do not match.</div>
+      </div>
+      
+      <div class="terms-check">
+        <label class="terms-label">
+          <input type="checkbox" id="termsAgreement" class="terms-checkbox" required>
+          <span>
+            I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>. I understand that I can unsubscribe from emails at any time.
+          </span>
+        </label>
+      </div>
+      
+      <button type="submit" class="btn-submit" id="signupSubmit">
+        <i class="fas fa-user-plus me-2"></i>Create Account
+      </button>
+    </form>
+    
+    <!-- Success Message (Hidden by default) -->
+    <div class="success-message" id="successMessage">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3 class="success-text">Account Created Successfully!</h3>
+      <p>Welcome to Remote Nomads! Redirecting you to complete your profile...</p>
+    </div>
+    
+    <div class="alternative-options">
+      <p class="alternative-text">Already have an account?</p>
+      <a href="login.html" class="btn-alt">
+        <i class="fas fa-sign-in-alt me-2"></i>Sign In Instead
+      </a>
+    </div>
+    
+    <div class="benefits-section">
+      <h5 class="benefits-title">Why join Remote Nomads?</h5>
+      <ul class="benefits-list">
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Access to 10,000+ verified remote job listings</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Personalized job matching based on your skills</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>One-click application to multiple positions</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Free career resources and remote work guides</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Community of 50,000+ remote professionals</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="signup-footer">
+      <p class="footer-text">By creating an account, you agree to our <a href="#" class="footer-link">Terms of Service</a> and <a href="#" class="footer-link">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Role Selection
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', function() {
+    // Remove selected class from all cards
+    document.querySelectorAll('.role-card').forEach(c => {
+      c.classList.remove('selected');
+    });
+    
+    // Add selected class to clicked card
+    this.classList.add('selected');
+    
+    // Store selected role
+    const selectedRole = this.getAttribute('data-role');
+    console.log('Selected role:', selectedRole);
+  });
+});
+
+// Password Strength Checker
+const passwordInput = document.getElementById('signupPassword');
+const strengthFill = document.getElementById('passwordStrengthFill');
+const strengthText = document.getElementById('passwordStrengthText');
+
+passwordInput.addEventListener('input', function() {
+  const password = this.value;
+  let strength = 0;
+  let color = '#dc3545';
+  let text = 'Very Weak';
+  
+  // Check password strength
+  if (password.length >= 8) strength += 1;
+  if (/[A-Z]/.test(password)) strength += 1;
+  if (/[0-9]/.test(password)) strength += 1;
+  if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+  
+  // Set strength indicator
+  switch(strength) {
+    case 1:
+      color = '#dc3545';
+      text = 'Weak';
+      break;
+    case 2:
+      color = '#fd7e14';
+      text = 'Fair';
+      break;
+    case 3:
+      color = '#ffc107';
+      text = 'Good';
+      break;
+    case 4:
+      color = '#28a745';
+      text = 'Strong';
+      break;
+    default:
+      color = '#e9ecef';
+      text = 'None';
+  }
+  
+  strengthFill.style.width = `${strength * 25}%`;
+  strengthFill.style.backgroundColor = color;
+  strengthText.textContent = `Password strength: ${text}`;
+  strengthText.style.color = color;
+});
+
+// Password Visibility Toggle
+function setupPasswordToggle(inputId, toggleId) {
+  const input = document.getElementById(inputId);
+  const toggle = document.getElementById(toggleId);
+  
+  toggle.addEventListener('click', function() {
+    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+    input.setAttribute('type', type);
+    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+  });
+}
+
+setupPasswordToggle('signupPassword', 'passwordToggle');
+setupPasswordToggle('confirmPassword', 'confirmPasswordToggle');
+
+// Form Validation and Submission
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form elements
+  const firstName = document.getElementById('firstName');
+  const lastName = document.getElementById('lastName');
+  const email = document.getElementById('signupEmail');
+  const password = document.getElementById('signupPassword');
+  const confirmPassword = document.getElementById('confirmPassword');
+  const termsAgreement = document.getElementById('termsAgreement');
+  const submitBtn = document.getElementById('signupSubmit');
+  const successMessage = document.getElementById('successMessage');
+  
+  // Reset validation states
+  [firstName, lastName, email, password, confirmPassword].forEach(field => {
+    field.classList.remove('is-invalid');
+  });
+  
+  let isValid = true;
+  
+  // Validate first name
+  if (!firstName.value.trim()) {
+    firstName.classList.add('is-invalid');
+    isValid = false;
+  }
+  
+  // Validate last name
+  if (!lastName.value.trim()) {
+    lastName.classList.add('is-invalid');
+    isValid = false;
+  }
+  
+  // Validate email
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email.value)) {
+    email.classList.add('is-invalid');
+    isValid = false;
+  }
+  
+  // Validate password
+  if (password.value.length < 8) {
+    password.classList.add('is-invalid');
+    isValid = false;
+  }
+  
+  // Validate password confirmation
+  if (password.value !== confirmPassword.value) {
+    confirmPassword.classList.add('is-invalid');
+    isValid = false;
+  }
+  
+  // Validate terms agreement
+  if (!termsAgreement.checked) {
+    alert('Please agree to the Terms of Service and Privacy Policy.');
+    isValid = false;
+  }
+  
+  if (isValid) {
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+    submitBtn.disabled = true;
+    submitBtn.classList.add('btn-loading');
+    
+    // Simulate API call
+    setTimeout(() => {
+      // Hide form and show success message
+      document.getElementById('signupForm').style.display = 'none';
+      successMessage.style.display = 'block';
+      
+      // Simulate redirect to profile page
+      setTimeout(() => {
+        window.location.href = 'profile.html';
+      }, 2000);
+    }, 1500);
+  }
+});
+
+// Social button animations
+document.querySelectorAll('.social-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', function() {
+    this.style.transform = 'translateY(-2px)';
+  });
+  
+  btn.addEventListener('mouseleave', function() {
+    this.style.transform = 'translateY(0)';
+  });
+});
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl);
+  });
+});
+</script>
+</body>
+</html>

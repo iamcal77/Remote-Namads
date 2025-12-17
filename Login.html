@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | Remote Nomads</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Add Toastify CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<link rel="stylesheet" href="styles/login-style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="#">
+    Remote Nomads
+  </a>
+</nav>
+
+<div class="container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="fas fa-sign-in-alt"></i>
+      </div>
+      <h1 class="login-title">Welcome Back!</h1>
+      <p class="login-subtitle">Sign in to access your dashboard and discover remote opportunities worldwide.</p>
+    </div>
+    
+    <div class="social-login-container">
+      <a href="profile.html" class="social-btn btn-linkedin">
+        <i class="fab fa-linkedin"></i>
+        <span>Continue with LinkedIn</span>
+      </a>
+      
+      <a href="profile.html" class="social-btn btn-google">
+        <i class="fab fa-google"></i>
+        <span>Continue with Google</span>
+      </a>
+    </div>
+    
+    <div class="divider">
+      <span class="divider-text">Or continue with email</span>
+    </div>
+    
+    <form class="email-login-form" id="emailLoginForm">
+      <div class="form-group">
+        <label class="form-label" for="email">
+          <i class="fas fa-envelope me-1"></i>Email Address
+        </label>
+        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="password">
+          <i class="fas fa-lock me-1"></i>Password
+        </label>
+        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+        <div class="text-end mt-1">
+          <a href="#" class="text-decoration-none" style="font-size: 0.85rem; color: var(--tr-primary);">
+            Forgot password?
+          </a>
+        </div>
+      </div>
+      
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="rememberMe">
+        <label class="form-check-label" for="rememberMe">
+          Remember me for 30 days
+        </label>
+      </div>
+      
+      <button type="submit" class="btn-submit" id="loginSubmit">
+        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+      </button>
+    </form>
+    
+    <div class="alternative-options">
+      <p class="alternative-text">Don't have an account yet?</p>
+      <a href="Signup.html" class="btn-alt">
+        <i class="fas fa-user-plus me-2"></i>Create New Account
+      </a>
+    </div>
+    
+    <div class="benefits-section">
+      <h5 class="benefits-title">Benefits of joining Remote Nomads:</h5>
+      <ul class="benefits-list">
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Access to exclusive remote job opportunities</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Personalized job recommendations</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>One-click application to multiple positions</span>
+        </li>
+        <li class="benefit-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Career resources and remote work guides</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="login-footer">
+      <p class="footer-text">By continuing, you agree to our <a href="#" class="footer-link">Terms of Service</a> and <a href="#" class="footer-link">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Add Toastify JS -->
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ==============================
+   CONFIG
+================================ */
+const BASE_URL = "http://206.189.26.129:8000";
+
+/* ==============================
+   TOAST FUNCTIONS
+================================ */
+function showSuccessToast(message) {
+  Toastify({
+    text: message,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#28a745",
+    className: "toast-success"
+  }).showToast();
+}
+
+function showErrorToast(message) {
+  Toastify({
+    text: message,
+    duration: 4000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#dc3545",
+    className: "toast-error"
+  }).showToast();
+}
+
+function showWarningToast(message) {
+  Toastify({
+    text: message,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#ffc107",
+    className: "toast-warning",
+    style: {
+      color: "#000"
+    }
+  }).showToast();
+}
+
+function showLoadingToast(message) {
+  const toast = Toastify({
+    text: message,
+    duration: -1, // Persistent toast
+    gravity: "top",
+    position: "right",
+    backgroundColor: "#007bff",
+    className: "toast-loading"
+  }).showToast();
+  return toast; // Return toast instance to hide it later
+}
+
+/* ==============================
+   LOGIN SUBMIT
+================================ */
+document.getElementById('emailLoginForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const submitBtn = document.getElementById('loginSubmit');
+
+  if (!email || !password) {
+    showWarningToast("Please fill in both email and password");
+    return;
+  }
+
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    showWarningToast("Please enter a valid email address");
+    return;
+  }
+
+  // Show loading state
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Signing in...';
+  submitBtn.disabled = true;
+
+  // Show loading toast
+  const loadingToast = showLoadingToast("Signing you in...");
+
+  try {
+    const response = await fetch(`${BASE_URL}/api/v1/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email,
+        password
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Invalid email or password");
+    }
+
+    /**
+     * Expected backend response:
+     * {
+     *   access_token: "...",
+     *   token_type: "bearer",
+     *   role: "admin" | "candidate"
+     * }
+     */
+
+    // Hide loading toast
+    loadingToast.hideToast();
+
+    // 🔐 Save auth data
+    localStorage.setItem("access_token", data.access_token);
+    localStorage.setItem("user_role", data.role);
+
+    // Show success toast
+    showSuccessToast("Login successful! Redirecting...");
+
+    // 🚀 Redirect after a short delay to show the success message
+    setTimeout(() => {
+      if (data.role === "admin") {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        window.location.href = "profile.html";
+      }
+    }, 1500);
+
+  } catch (error) {
+    // Hide loading toast
+    loadingToast.hideToast();
+    
+    // Show error toast
+    showErrorToast(error.message);
+    
+    // Optional: Clear password field on error
+    document.getElementById('password').value = '';
+    
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Sign In';
+  }
+});
+
+/* ==============================
+   PASSWORD VISIBILITY TOGGLE
+================================ */
+document.addEventListener('DOMContentLoaded', function () {
+  const passwordInput = document.getElementById('password');
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
+  toggleBtn.className = 'btn btn-sm position-absolute';
+  toggleBtn.style.right = '10px';
+  toggleBtn.style.top = '50%';
+  toggleBtn.style.transform = 'translateY(-50%)';
+  toggleBtn.style.background = 'transparent';
+  toggleBtn.style.border = 'none';
+  toggleBtn.style.color = '#6c757d';
+  toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+
+  toggleBtn.addEventListener('click', function () {
+    const type = passwordInput.type === 'password' ? 'text' : 'password';
+    passwordInput.type = type;
+    this.innerHTML = type === 'password'
+      ? '<i class="fas fa-eye"></i>'
+      : '<i class="fas fa-eye-slash"></i>';
+  });
+
+  const passwordGroup = passwordInput.parentNode;
+  passwordGroup.style.position = 'relative';
+  passwordGroup.appendChild(toggleBtn);
+});
+
+/* ==============================
+   SOCIAL BUTTON HOVER EFFECT
+================================ */
+document.querySelectorAll('.social-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => btn.style.transform = 'translateY(-2px)');
+  btn.addEventListener('mouseleave', () => btn.style.transform = 'translateY(0)');
+});
+
+/* ==============================
+   CHECK FOR EXISTING TOKEN ON PAGE LOAD
+================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  const token = localStorage.getItem("access_token");
+  if (token) {
+    showWarningToast("You're already logged in. Redirecting to dashboard...");
+    setTimeout(() => {
+      const role = localStorage.getItem("user_role");
+      if (role === "admin") {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        window.location.href = "profile.html";
+      }
+    }, 2000);
+  }
+});
+</script>
+
+<style>
+/* Custom Toast Styles */
+.toast-success {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+  font-weight: 500;
+}
+
+.toast-error {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  font-weight: 500;
+}
+
+.toast-warning {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+  font-weight: 500;
+}
+
+.toast-loading {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  font-weight: 500;
+}
+
+/* Optional: Add some spacing between toasts */
+.toastify {
+  margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .toastify {
+    margin: 10px;
+    width: calc(100% - 20px);
+    max-width: none;
+  }
+}
+</style>
+
+</body>
+</html>
